@@ -89,7 +89,18 @@ const quiz=[
 ['The Wise Men brought frankincense. What is it made from?','Tree resin','Flower petals','Sea salt','The resin is collected from cuts in the bark.'],
 ['Who was the first woman to fly solo across the Atlantic?','Amelia Earhart','Amy Johnson','Beryl Markham','She landed in Northern Ireland in 1932.'],
 ['In which film did Bing Crosby first sing “White Christmas”?','Holiday Inn','White Christmas','High Society','Holiday Inn came out in 1942. The film White Christmas came later, in 1954.'],
-['How many keys does a standard piano have?','88','76','96','There are 52 white keys and 36 black keys.']]]
+['How many keys does a standard piano have?','88','76','96','There are 52 white keys and 36 black keys.']]],
+['Maths puzzles',[
+['A bat and ball cost £1.10. The bat costs £1 more than the ball. How much is the ball?','5p','10p','1p','The bat is £1.05 and the ball is 5p. If the ball were 10p, the bat would be £1.10, making £1.20.'],
+['3 elves wrap 3 presents in 3 minutes. How long do 100 elves take to wrap 100 presents?','3 minutes','100 minutes','33 minutes','Each elf wraps one present in 3 minutes, however many elves there are.'],
+['A patch of lily pads doubles in size every day and covers a pond after 48 days. On which day did it cover half the pond?','Day 47','Day 24','Day 46','It doubles from half to the whole pond on the last day.'],
+['How many minutes are there in a day?','1,440','1,240','2,400','24 hours times 60 minutes is 1,440.'],
+['What is half of a quarter of 400?','50','100','25','A quarter of 400 is 100, and half of that is 50.'],
+['What is the largest number of pieces you can get by cutting a round Christmas pudding with 3 straight cuts?','8','6','7','Two cuts down make 4 pieces, then one cut across the middle doubles them to 8.'],
+['What do the numbers 1 to 10 add up to?','55','50','45','Pair them up: 1+10, 2+9 and so on make five pairs of 11.'],
+['How many times does the digit 1 appear on a clock face numbered 1 to 12?','5','4','3','It appears in 1, 10, 12, and twice in 11.'],
+['A 5 kg turkey cooks for 20 minutes per kilo, plus an extra 20 minutes. How long is that in total?','2 hours','1 hour 40','2 hours 20','5 times 20 is 100 minutes, plus 20 makes 120 minutes.'],
+['There are 24 mince pies. You eat a third of them, then half of what is left. How many are left?','8','12','4','A third of 24 is 8, leaving 16. Half of 16 is 8.']]]
 ];
 const bird=`<svg viewBox="0 0 360 300" role="img" aria-label="A pinkish-orange bird with a tall fan of black-tipped feathers on its head, a long curved beak and black and white striped wings">
 <rect width="360" height="300" rx="14" fill="#cfe6f2"/>
@@ -111,7 +122,7 @@ const on=(id,f)=>document.getElementById(id).onclick=f;
 const restart=()=>{at=score=0;picked=null;store();ask()};
 function start(){
  const mid=at>0||picked;
- show(`<h1 tabindex="-1">Merry Christmas, Grandma!</h1><p>Here is a quiz for you. There are 60 questions.</p><p>Tap the answer you think is right. Take as long as you like.</p>
+ show(`<h1 tabindex="-1">Merry Christmas, Grandma!</h1><p>Here is a quiz for you. There are ${all.length} questions.</p><p>Tap the answer you think is right. Take as long as you like.</p>
  <button class="go" id="go">${mid?'Carry on':'Start'}</button>${mid?'<button id="again">Start again</button>':''}`);
  on('go',at>=all.length?end:ask);if(mid)on('again',restart);
 }
@@ -132,7 +143,7 @@ function ask(){
  if(picked)reveal(false);
 }
 function end(){
- show(`<h1 tabindex="-1">You got ${score} out of ${all.length}</h1><p>${score>=45?'Brilliant! What a score.':score>=25?'Very well done!':'Well done for finishing!'}</p><p>Merry Christmas, Grandma!</p><button class="go" id="again">Play again</button>`);
+ show(`<h1 tabindex="-1">You got ${score} out of ${all.length}</h1><p>${score>=52?'Brilliant! What a score.':score>=30?'Very well done!':'Well done for finishing!'}</p><p>Merry Christmas, Grandma!</p><button class="go" id="again">Play again</button>`);
  on('again',restart);
 }
 start();
